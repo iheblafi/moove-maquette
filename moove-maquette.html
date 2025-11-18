@@ -1,0 +1,827 @@
+﻿
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moove — Sorties & Loisirs (Maquette)</title>
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    /* --------------------------
+       Design tokens (Moove v1)
+       -------------------------- */
+    :root{
+      --turquoise: #32C6CC;
+      --turquoise-700: #0C9EA1;
+      --navy: #0C1A2A;
+      --soft-blue: #EAF7F8;
+      --bg: #FFFFFF;
+      --muted: #8C8C8C;
+      --card-border: #E5E5E5;
+      --success: #2ECC71;
+      --danger: #E74C3C;
+      --radius: 12px;
+      --shadow-soft: 0 6px 18px rgba(12,26,42,0.06);
+      --glass: rgba(255,255,255,0.6);
+      --max-width: 1200px;
+    }
+
+
+    /* Base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--navy);
+      background:linear-gradient(180deg, #FBFEFF 0%, #F7FDFF 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+
+    /* Layout wrapper */
+    .wrap{
+      max-width:var(--max-width);
+      margin:32px auto;
+      padding:0 20px;
+    }
+
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 0;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--turquoise),var(--turquoise-700));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-family:"Poppins";
+      box-shadow:var(--shadow-soft);
+      flex-shrink:0;
+    }
+    .brand h1{margin:0;font-size:18px;font-family:"Poppins";letter-spacing:0.2px}
+    .nav{
+      display:flex;gap:18px;align-items:center;font-weight:600;
+    }
+    .nav a{color:var(--navy);opacity:.85}
+    .cta{
+      background:linear-gradient(135deg,var(--turquoise),var(--turquoise-700));
+      color:white;padding:10px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+      box-shadow: 0 8px 20px rgba(50,198,204,0.18);
+    }
+
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-top:18px;margin-bottom:28px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(234,247,248,0.6), rgba(255,255,255,0.6));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid var(--card-border);
+    }
+    .hero h2{font-family:"Poppins";font-size:34px;margin:0 0 12px 0}
+    .hero p.lead{margin:0 0 18px 0;color:var(--muted)}
+    .hero .actions{display:flex;gap:12px}
+    .btn-outline{background:transparent;border:1.5px solid var(--navy);padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+
+
+    /* Quick features */
+    .features{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .feature{
+      flex:1 1 170px;
+      min-width:150px;
+      background:white;border-radius:10px;padding:12px;border:1px solid var(--card-border);
+      display:flex;gap:12px;align-items:center;box-shadow:0 6px 15px rgba(12,26,42,0.04);
+    }
+    .feature .icon{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--turquoise),var(--turquoise-700));color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:"Poppins";
+    }
+
+
+    /* Main area: left column cards + right Direct Live */
+    .columns{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:24px}
+
+
+    /* Cards grid */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+    .card{
+      background:white;border-radius:12px;padding:14px;border:1px solid var(--card-border);box-shadow:var(--shadow-soft);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .card .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+    .card .title{font-weight:700;font-family:"Poppins";font-size:18px}
+    .avatars{display:flex;gap:6px;align-items:center}
+    .avatar{width:36px;height:36px;border-radius:50%;background:#DDD;border:2px solid white;box-shadow:0 3px 10px rgba(12,26,42,0.06)}
+    .card .cta-row{display:flex;gap:8px;margin-top:6px}
+    .small{font-size:13px;color:var(--muted)}
+
+
+    /* Right column Direct Live */
+    .direct{
+      background:linear-gradient(180deg,#ffffff,#F7FEFF);
+      border-radius:12px;padding:14px;border:1px solid var(--card-border);box-shadow:var(--shadow-soft);
+      position:sticky;top:24px;
+    }
+    .map{
+      height:220px;border-radius:8px;background:url('https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8c3a3e7d3f3ecd3b77d8b8d6fb9e5f1c') center/cover;border:1px solid #e9f4f4;
+      display:flex;align-items:end;padding:12px;color:white;font-weight:700;
+    }
+    .live-btn{
+      display:block;margin-top:12px;width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,var(--turquoise),var(--turquoise-700));color:white;border:none;font-weight:700;cursor:pointer;
+    }
+    .toggle-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+
+
+    /* CTA bar bottom */
+    .cta-bar{
+      margin-top:28px;border-radius:12px;padding:18px;background:linear-gradient(90deg,#ffffff,#EAF7F8);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--card-border);
+    }
+
+
+    /* Footer */
+    footer{margin-top:40px;padding:22px 0;border-top:1px solid #F0F6F6}
+    .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-grid .col{min-width:160px}
+
+
+    /* Responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-bottom:0}
+      .columns{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .direct{position:relative;top:auto}
+    }
+    @media (max-width:560px){
+      .brand h1{font-size:16px}
+      .logo{width:46px;height:46px}
+      .hero h2{font-size:24px}
+      .feature{min-width:48%}
+      .cards{grid-template-columns:1fr}
+      .wrap{padding:0 14px}
+    }
+
+
+    /* Modal / toast */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,8,0.38);display:none;align-items:center;justify-content:center;z-index:60}
+    .modal{width:420px;background:white;border-radius:12px;padding:18px;box-shadow:0 30px 60px rgba(2,6,8,0.3)}
+    .toast{position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,var(--turquoise),var(--turquoise-700));color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow-soft);display:none;z-index:70}
+
+
+    /* tiny helper */
+    .muted{color:var(--muted)}
+    .pill{background:var(--soft-blue);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--navy);display:inline-block}
+  </style>
+</head>
+<body>
+
+
+  <div class="wrap">
+    <!-- HEADER -->
+    <header>
+      <div class="brand" role="banner">
+        <div class="logo" aria-hidden="true">M</div>
+        <div>
+          <h1>Moove</h1>
+          <div class="muted" style="font-size:13px">Sorties &amp; Loisirs</div>
+        </div>
+      </div>
+
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#discover">Découvrir</a>
+        <a href="#sorties">Sorties</a>
+        <a href="#villages">Villages</a>
+        <a href="#partners">Partenaires</a>
+        <button class="cta" id="openSubscribe">S'abonner</button>
+      </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card" aria-labelledby="hero-title">
+        <h2 id="hero-title">Créez vos moments. Rencontrez en vrai.</h2>
+        <p class="lead">Moove vous aide à retrouver le plaisir de la rencontre locale : sorties spontanées, villages thématiques et rendez-vous citoyens — tout accessible via le Pass G.nioos.</p>
+
+
+        <div class="actions">
+          <button class="cta" id="primaryDemo">Explorer les sorties</button>
+          <button class="btn-outline" id="openSubscribe2">S'abonner au Pass</button>
+        </div>
+
+
+        <div class="features" aria-hidden="true">
+          <div class="feature"><div class="icon">DL</div><div><strong>Direct Live</strong><div class="small">Rencontres instantanées</div></div></div>
+          <div class="feature"><div class="icon">VG</div><div><strong>Villages</strong><div class="small">Forums locaux</div></div></div>
+          <div class="feature"><div class="icon">SR</div><div><strong>Senior+</strong><div class="small">Activités dédiées</div></div></div>
+          <div class="feature"><div class="icon">KP</div><div><strong>Kids Lab</strong><div class="small">Ateliers enfants</div></div></div>
+        </div>
+      </div>
+
+
+      <aside class="hero-card" aria-labelledby="why-title">
+        <h3 id="why-title" style="margin:0 0 8px 0">Pourquoi Moove ?</h3>
+        <p class="small muted" style="margin-bottom:12px">Un espace sécurisé, local et inclusif pour organiser et rejoindre des moments partagés.</p>
+
+
+        <div style="display:flex;gap:8px;flex-direction:column">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="pill">Pass requis</div>
+            <div class="small muted">Interactions & réservations</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="pill">Réductions</div>
+            <div class="small muted">Partenaires locaux 5–10%</div>
+          </div>
+        </div>
+
+
+        <div style="margin-top:16px">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b5a1ea1c9a6f1d74d0d3115b1b2f8ee" alt="Rencontre" style="width:100%;border-radius:10px;display:block">
+        </div>
+      </aside>
+    </section>
+
+
+    <!-- COLUMNS -->
+    <section class="columns">
+      <!-- LEFT: listings -->
+      <main>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="sorties">Sorties proches</h3>
+          <div class="muted small">Filtrer par : <strong>Tout • Spontané • Senior+</strong></div>
+        </div>
+
+
+        <div class="cards" aria-live="polite">
+          <!-- Card 1 -->
+          <article class="card" role="article" aria-labelledby="t1">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:110px;height:80px;border-radius:8px;background:url('https://images.unsplash.com/photo-1508138221679-760a23a2285b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f4a1bb2f7d4a0f3c4edb3e44f9b2ebf') center/cover"></div>
+              <div style="flex:1">
+                <div class="meta"><span class="small">Aujourd'hui • 19:00</span><span class="small">Paris 6e</span></div>
+                <div id="t1" class="title">Apéro terrasse — Quartier Latin</div>
+                <div class="small muted">Rencontre conviviale autour d'un verre</div>
+              </div>
+            </div>
+            <div class="cta-row" style="margin-top:8px;justify-content:space-between;align-items:center">
+              <div class="avatars"><div class="avatar" style="background-image:url('https://randomuser.me/api/portraits/women/65.jpg');background-size:cover"></div><div class="avatar" style="background-image:url('https://randomuser.me/api/portraits/men/64.jpg');background-size:cover"></div></div>
+              <div>
+                <button class="btn-outline" onclick="showSubscribe()">Participer</button>
+                <button class="btn-outline" onclick="showSubscribe()">Message</button>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- Card 2 -->
+          <article class="card" role="article" aria-labelledby="t2">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:110px;height:80px;border-radius:8px;background:url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=644e7e9e4e7d8f3a9a1e8e4f7c2fb9a5') center/cover"></div>
+              <div style="flex:1">
+                <div class="meta"><span class="small">Demain • 10:00</span><span class="small">Jardin du Luxembourg</span></div>
+                <div id="t2" class="title">Matinée lecture & café</div>
+                <div class="small muted">Partage de lectures et cafés</div>
+              </div>
+            </div>
+            <div class="cta-row" style="margin-top:8px;justify-content:space-between;align-items:center">
+              <div class="avatars"><div class="avatar" style="background-image:url('https://randomuser.me/api/portraits/women/22.jpg');background-size:cover"></div></div>
+              <div>
+                <button class="btn-outline" onclick="showSubscribe()">Participer</button>
+                <button class="btn-outline" onclick="showSubscribe()">Message</button>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- Card 3 -->
+          <article class="card" role="article" aria-labelledby="t3">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:110px;height:80px;border-radius:8px;background:url('https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=715c8a5d2f9c1d9d5d2a3b5e4a7b8f1d') center/cover"></div>
+              <div style="flex:1">
+                <div class="meta"><span class="small">Samedi • 14:00</span><span class="small">Arr. 11</span></div>
+                <div id="t3" class="title">Atelier science pour enfants</div>
+                <div class="small muted">Expériences ludiques pour 6–12 ans</div>
+              </div>
+            </div>
+            <div class="cta-row" style="margin-top:8px;justify-content:space-between;align-items:center">
+              <div class="avatars"><div class="avatar" style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg');background-size:cover"></div></div>
+              <div>
+                <button class="btn-outline" onclick="showSubscribe()">Participer</button>
+                <button class="btn-outline" onclick="showSubscribe()">Message</button>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- Card 4 -->
+          <article class="card" role="article" aria-labelledby="t4">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:110px;height:80px;border-radius:8px;background:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f8b3a6a8c2d4f7f6a1fd6c3b8d7b9b2') center/cover"></div>
+              <div style="flex:1">
+                <div class="meta"><span class="small">Dimanche • 09:30</span><span class="small">Promenade – Parc</span></div>
+                <div id="t4" class="title">Promenade & petit-déjeuner</div>
+                <div class="small muted">Balade douce et convivialité</div>
+              </div>
+            </div>
+            <div class="cta-row" style="margin-top:8px;justify-content:space-between;align-items:center">
+              <div class="avatars"><div class="avatar" style="background-image:url('https://randomuser.me/api/portraits/women/11.jpg');background-size:cover"></div></div>
+              <div>
+                <button class="btn-outline" onclick="showSubscribe()">Participer</button>
+                <button class="btn-outline" onclick="showSubscribe()">Message</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+
+        <div class="cta-bar">
+          <div>
+            <strong>Envie d'en voir plus ?</strong>
+            <div class="small muted">Le Pass Moove donne accès à toutes les interactions et fonctionnalités.</div>
+          </div>
+          <div>
+            <button class="cta" onclick="openSubscribeModal()">S'abonner au Pass</button>
+          </div>
+        </div>
+      </main>
+
+
+      <!-- RIGHT: Direct Live -->
+      <aside class="direct" aria-labelledby="direct-title">
+        <h4 id="direct-title">Direct Live — Qui est près de moi ?</h4>
+        <div class="map" role="img" aria-label="Carte interactive">
+          <div style="padding:12px;background:rgba(0,0,0,0.28);border-radius:8px">Voir les personnes à proximité</div>
+        </div>
+
+
+        <div style="margin-top:12px">
+          <div class="toggle-row"><div class="small muted">Mode géolocalisation</div><div class="small">Activé</div></div>
+          <p class="small muted" style="margin-top:8px">Signalez votre présence et invitez les membres proches à vous rejoindre. <strong>Accessible uniquement aux détenteurs du Pass.</strong></p>
+
+
+          <button class="live-btn" id="livePing" onclick="livePing()">Je suis ici — rejoignez-moi</button>
+        </div>
+      </aside>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="wrap" style="max-width:var(--max-width)">
+        <div class="footer-grid">
+          <div class="col">
+            <h4>Moove</h4>
+            <div class="small muted">Réseau Moove — Sorties & Loisirs. Service accessible via Pass G.nioos.</div>
+          </div>
+          <div class="col">
+            <h4>Liens utiles</h4>
+            <ul style="list-style:none;padding:0;margin:6px 0 0 0">
+              <li><a href="#sorties">Sorties</a></li>
+              <li><a href="#villages">Villages</a></li>
+              <li><a href="#partners">Partenaires</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Contact</h4>
+            <div class="small muted">contact@solidarityworld.org</div>
+            <div class="small muted">© Solidarityworld 2025</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- Modal subscribe -->
+  <div class="modal-backdrop" id="modalSub" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <h3 style="margin-top:0">S'abonner au Pass Moove</h3>
+      <p class="small muted">Accès complet au réseau Moove : Direct Live, Messagerie, Villages, Réductions partenaires et plus.</p>
+
+
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <div style="flex:1">
+          <div style="font-weight:700">7,50 €/mois</div>
+          <div class="small muted">ou 60 €/an</div>
+        </div>
+        <div style="flex:1">
+          <button class="cta" style="width:100%" onclick="confirmSubscribe()">S'abonner</button>
+        </div>
+      </div>
+
+
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">En vous abonnant, vous acceptez les conditions d'utilisation et la politique de confidentialité.</div>
+
+
+      <div style="margin-top:14px;text-align:right"><button class="btn-outline" onclick="closeSubscribeModal()">Fermer</button></div>
+    </div>
+  </div>
+
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Votre signal a été envoyé. Les membres proches sont alertés.</div>
+
+
+  <script>
+    // Simple interactivity for prototype
+    const modal = document.getElementById('modalSub');
+    const toast = document.getElementById('toast');
+
+
+    function openSubscribeModal(){ modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); }
+    function closeSubscribeModal(){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); }
+    function confirmSubscribe(){
+      closeSubscribeModal();
+      alert('Merci ! Abonnement simulé pour la démo.');
+    }
+    function showSubscribe(){ openSubscribeModal(); }
+
+
+    document.getElementById('openSubscribe').addEventListener('click', openSubscribeModal);
+    document.getElementById('openSubscribe2').addEventListener('click', openSubscribeModal);
+
+
+    // Primary demo button scroll
+    document.getElementById('primaryDemo').addEventListener('click', ()=> {
+      document.querySelector('#sorties').scrollIntoView({behavior:'smooth'});
+    });
+
+
+    // Live ping simulation
+    function livePing(){
+      // show toast
+      toast.style.display = 'block';
+      setTimeout(()=> toast.style.opacity=1,50);
+      setTimeout(()=> {
+        toast.style.opacity=0;
+        setTimeout(()=> toast.style.display='none',300);
+      },2500);
+      // pulse map (visual feedback)
+      const map = document.querySelector('.map');
+      map.style.boxShadow = '0 10px 30px rgba(50,198,204,0.18)';
+      setTimeout(()=> map.style.boxShadow='', 1200);
+    }
+
+
+    // close modal on backdrop click
+    document.getElementById('modalSub').addEventListener('click', function(e){
+      if(e.target === this) closeSubscribeModal();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moove – Profil utilisateur</title>
+<style>
+/* ----- RESET ----- */
+body { margin:0; font-family: "Inter", sans-serif; background:#f7fafa; color:#1b2a33; }
+
+
+/* ----- HEADER ----- */
+header {
+  background: linear-gradient(135deg, #21c0d9, #117a8b);
+  padding: 18px 40px;
+  display:flex; align-items:center; justify-content:space-between;
+  color:white;
+}
+header .logo { font-size: 26px; font-weight: 700; }
+header nav a {
+  color:white; margin-left:25px; text-decoration:none; font-weight:500;
+}
+header nav a:hover { text-decoration:underline; }
+
+
+/* ----- CONTAINER ----- */
+.container { width:90%; max-width:1050px; margin:40px auto; }
+
+
+/* ----- PROFILE CARD ----- */
+.profile-card {
+  background:white; border-radius:18px; padding:30px;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.08);
+}
+.profile-top { display:flex; align-items:center; gap:25px; }
+.profile-avatar {
+  width:120px; height:120px; border-radius:50%;
+  background:#d9f5ff; display:flex; align-items:center; justify-content:center;
+  font-size:42px; color:#0e6f7f;
+}
+.profile-info h2 { margin:0; font-size:30px; }
+.profile-info .status {
+  background:#e4fafc; color:#0e6f7f;
+  padding:5px 14px; border-radius:12px; display:inline-block;
+  margin-top:8px; font-size:14px;
+}
+
+
+/* ----- SECTIONS ----- */
+.section-title {
+  font-size:22px; font-weight:600; margin-top:40px; margin-bottom:12px;
+}
+.tag-list span {
+  background:#e0f7ff; color:#0e6f7f;
+  padding:6px 12px; margin:5px; border-radius:14px;
+  display:inline-block; font-size:14px;
+}
+
+
+.card {
+  background:white; padding:20px; border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+
+
+/* ----- BUTTONS ----- */
+.btn {
+  background:#21c0d9; border:none; padding:12px 26px;
+  border-radius:30px; color:white; font-size:16px; cursor:pointer;
+  font-weight:600; transition:0.3s;
+}
+.btn:hover { background:#169eb6; }
+
+
+/* ----- FOOTER ----- */
+footer {
+  background:#113f47; color:white; padding:40px; margin-top:60px;
+}
+footer .footer-links { display:flex; flex-wrap:wrap; gap:16px; margin-top:18px; }
+footer a { color:white; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+  <div class="logo">Moove</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="#">Sorties</a>
+    <a href="#">Créer</a>
+    <a href="#">Messages</a>
+    <a href="#">Profil</a>
+  </nav>
+</header>
+
+
+<div class="container">
+
+
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="profile-avatar">T</div>
+      <div class="profile-info">
+        <h2>Thierry G.</h2>
+        <div class="status">En ligne – Disponible autour de moi</div>
+      </div>
+    </div>
+
+
+    <h3 class="section-title">Centres d’intérêt</h3>
+    <div class="tag-list">
+      <span>Café & discussions</span>
+      <span>Randonnée</span>
+      <span>Culture & Musées</span>
+      <span>Afterwork</span>
+    </div>
+
+
+    <h3 class="section-title">À propos</h3>
+    <div class="card">
+      Passionné de rencontres humaines et d'expériences uniques.  
+      Toujours partant pour un café spontané, une balade ou une découverte culturelle !
+    </div>
+
+
+    <h3 class="section-title">Activités récentes</h3>
+    <div class="card">🎉 A participé à : Afterwork River – 12 participants</div>
+    <div class="card">☕ A lancé : “Rejoignez-moi en terrasse” (7 min)</div>
+
+
+    <h3 class="section-title">Interactions</h3>
+    <button class="btn">Envoyer un message</button>
+    <button class="btn" style="margin-left:10px;">Inviter</button>
+
+
+  </div>
+</div>
+
+
+<footer>
+  <div><strong>Moove – Rencontrer. Partager. Vivre.</strong></div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">Nous contacter</a>
+  </div>
+</footer>
+
+
+</body>
+</html>
+
+
+________________
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moove – Détail de la sortie</title>
+<style>
+body { margin:0; font-family:"Inter",sans-serif; background:#f7fafa; color:#1b2a33; }
+
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #21c0d9, #117a8b);
+  padding:18px 40px;
+  display:flex; align-items:center; justify-content:space-between;
+  color:white;
+}
+header .logo { font-size:26px; font-weight:700; }
+header nav a { color:white; margin-left:25px; text-decoration:none; font-weight:500; }
+header nav a:hover { text-decoration:underline; }
+
+
+/* CONTAINER */
+.container { width:90%; max-width:1050px; margin:40px auto; }
+
+
+/* IMAGE COVER */
+.cover {
+  width:100%; height:260px; background:#cdefff;
+  border-radius:20px; margin-bottom:30px;
+  background-size:cover; background-position:center;
+}
+
+
+/* SECTION CARDS */
+.card {
+  background:white; padding:24px; border-radius:18px;
+  box-shadow:0 8px 26px rgba(0,0,0,0.08); margin-bottom:24px;
+}
+.section-title { font-size:22px; font-weight:600; margin-bottom:14px; }
+
+
+/* MAP */
+.map {
+  background:#d9f5ff; height:200px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center; color:#0e6f7f;
+}
+
+
+/* PARTICIPANTS */
+.participants { display:flex; flex-wrap:wrap; gap:12px; }
+.participants .avatar {
+  width:48px; height:48px; border-radius:50%;
+  background:#e0f7ff; display:flex; align-items:center;
+  justify-content:center; font-weight:600; color:#0e6f7f;
+}
+
+
+/* BUTTON */
+.btn {
+  background:#21c0d9; color:white; border:none; padding:12px 26px;
+  border-radius:30px; cursor:pointer; font-weight:600; transition:0.3s;
+}
+.btn:hover { background:#169eb6; }
+
+
+/* FOOTER */
+footer {
+  background:#113f47; color:white; padding:40px; margin-top:60px;
+}
+footer a { color:white; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+footer .footer-links { display:flex; gap:16px; margin-top:16px; }
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+  <div class="logo">Moove</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="#">Sorties</a>
+    <a href="#">Créer</a>
+    <a href="#">Messages</a>
+    <a href="#">Profil</a>
+  </nav>
+</header>
+
+
+<div class="container">
+
+
+  <div class="cover" style="background-image:url('https://source.unsplash.com/1200x600/?friends,cafe');"></div>
+
+
+  <div class="card">
+    <h2>☕ Café spontanée – “Rejoignez-moi en terrasse”</h2>
+    <p>Une rencontre relax autour d’un bon café en terrasse.  
+    Niveau : ultra spontané · Durée : variable · Ambiance : conviviale & simple.</p>
+  </div>
+
+
+  <div class="card">
+    <h3 class="section-title">Informations</h3>
+    <p><strong>Organisé par :</strong> Thierry G.</p>
+    <p><strong>Lieu :</strong> Café du Parc, Lyon 2e</p>
+    <p><strong>Heure de début :</strong> Maintenant — 5 prochaines minutes</p>
+    <p><strong>Accès :</strong> Réservé aux membres MOOVE (Pass actif)</p>
+  </div>
+
+
+  <div class="card">
+    <h3 class="section-title">Carte</h3>
+    <div class="map">[Carte interactive ici]</div>
+  </div>
+
+
+  <div class="card">
+    <h3 class="section-title">Participants</h3>
+    <div class="participants">
+      <div class="avatar">T</div>
+      <div class="avatar">M</div>
+      <div class="avatar">S</div>
+      <div class="avatar">L</div>
+    </div>
+  </div>
+
+
+  <div class="card" style="text-align:center;">
+    <button class="btn">Participer maintenant</button>
+  </div>
+
+
+</div>
+
+
+<footer>
+  <div><strong>Moove – Rencontrer. Partager. Vivre.</strong></div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">Nous contacter</a>
+  </div>
+</footer>
+
+
+</body>
+</html>
